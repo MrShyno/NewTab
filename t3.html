@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>new tab</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+    <!-- Ambient glow orbs -->
+    <div class="ambient" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Optional image / gradient layer -->
+    <div class="bg-layer" id="bgLayer" aria-hidden="true"></div>
+
+    <!-- Decorative floating illustrations -->
+    <div class="decor" aria-hidden="true">
+        <svg class="illus illus-ring" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="48" stroke="url(#g1)" stroke-width="1" opacity="0.5"/>
+            <circle cx="60" cy="60" r="32" stroke="url(#g1)" stroke-width="1" opacity="0.35" stroke-dasharray="4 6"/>
+            <circle cx="60" cy="12" r="3" fill="rgba(255,255,255,0.5)"/>
+            <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="120" y2="120">
+                    <stop stop-color="#fff" stop-opacity="0.6"/>
+                    <stop offset="1" stop-color="#fff" stop-opacity="0.05"/>
+                </linearGradient>
+            </defs>
+        </svg>
+
+        <svg class="illus illus-grid" viewBox="0 0 80 80" fill="none">
+            <rect x="8" y="8" width="28" height="28" rx="6" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+            <rect x="44" y="8" width="28" height="28" rx="6" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <rect x="8" y="44" width="28" height="28" rx="6" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <rect x="44" y="44" width="28" height="28" rx="6" stroke="rgba(255,255,255,0.25)" stroke-width="1" fill="rgba(255,255,255,0.03)"/>
+        </svg>
+
+        <svg class="illus illus-spark" viewBox="0 0 40 40" fill="none">
+            <path d="M20 2 L22 16 L36 18 L22 20 L20 34 L18 20 L4 18 L18 16 Z" fill="rgba(255,255,255,0.15)"/>
+        </svg>
+
+        <svg class="illus illus-arc" viewBox="0 0 100 100" fill="none">
+            <path d="M10 70 Q50 10 90 70" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" fill="none"/>
+            <circle cx="10" cy="70" r="2.5" fill="rgba(255,255,255,0.35)"/>
+            <circle cx="90" cy="70" r="2.5" fill="rgba(255,255,255,0.2)"/>
+        </svg>
+    </div>
+
+    <!-- Canvas background -->
+    <canvas class="canvas" id="bgCanvas"></canvas>
+
+    <!-- Settings trigger -->
+    <button class="settings-fab glass" id="openSettings" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.6.9 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+        </svg>
+    </button>
+
+    <!-- Left: Quick Links -->
+    <aside class="box box-l glass" data-animate="1">
+        <div class="box-header">
+            <div class="box-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+            </div>
+            <div class="box-title">Quick Links</div>
+        </div>
+
+        <div class="shortcuts" id="shortcuts"></div>
+
+        <button class="add-btn" id="addShortcutBtn">
+            <span class="add-icon">+</span>
+            <span>Add Shortcut</span>
+        </button>
+    </aside>
+
+    <!-- Center: Greeting + Search -->
+    <div class="search-wrapper" data-animate="2">
+        <div class="greeting-block">
+            <div class="greeting-text" id="greetingText">Welcome</div>
+            <div class="greeting-sub" id="greetingSub"></div>
+        </div>
+        <form class="search-form glass" action="https://www.google.com/search" method="GET">
+            <div class="search-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path d="M20 20l-3.5-3.5"/>
+                </svg>
+            </div>
+            <input type="text" name="q" id="searchInput" placeholder="Search Google…" autocomplete="off" />
+            <kbd class="search-hint">↵</kbd>
+        </form>
+    </div>
+
+    <!-- Right: Info + Tools -->
+    <aside class="box box-r glass" data-animate="3">
+        <div class="box-header">
+            <div class="box-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+            </div>
+            <div class="box-title">Info</div>
+        </div>
+
+        <div class="clock">
+            <div id="time" class="time">00:00</div>
+            <div id="date" class="date">---</div>
+        </div>
+
+        <div class="weather glass-inset">
+            <div class="weather-icon" aria-hidden="true" id="weatherIcon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+                </svg>
+            </div>
+            <div>
+                <div id="weather-temp" class="weather-temp">--°C</div>
+                <div id="weather-desc" class="weather-desc">Loading…</div>
+            </div>
+        </div>
+
+        <div class="section-label">Tools</div>
+
+        <div class="widget-grid">
+            <button class="widget-btn" data-widget="json">
+                <span class="widget-emoji">🧩</span>
+                <span>JSON</span>
+            </button>
+            <button class="widget-btn" data-widget="translate">
+                <span class="widget-emoji">🌍</span>
+                <span>Translate</span>
+            </button>
+            <button class="widget-btn" data-widget="spotify">
+                <span class="widget-emoji">🎵</span>
+                <span>Spotify</span>
+            </button>
+            <button class="widget-btn" data-widget="signalr">
+                <span class="widget-emoji">📡</span>
+                <span>SignalR</span>
+            </button>
+        </div>
+
+        <div class="widget-panel" id="widgetPanel"></div>
+    </aside>
+
+    <!-- Add Shortcut Modal -->
+    <div class="modal" id="shortcutModal">
+        <div class="modal-content glass">
+            <h3>Add Shortcut</h3>
+            <p class="modal-sub">Save a quick link for later</p>
+            <input type="text" id="siteName" placeholder="Name (Google)" />
+            <input type="url" id="siteUrl" placeholder="https://example.com" />
+            <div class="modal-actions">
+                <button type="button" id="closeModal" class="btn-ghost">Cancel</button>
+                <button type="button" id="saveShortcut" class="btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Big Widget Modal -->
+    <div class="big-modal" id="bigWidgetModal">
+        <div class="big-modal-content glass">
+            <div class="big-modal-header">
+                <span id="bigModalTitle">Widget</span>
+                <button type="button" id="closeBigModal" class="icon-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="big-modal-body" id="bigModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="big-modal" id="settingsModal">
+        <div class="big-modal-content glass settings-modal">
+            <div class="big-modal-header">
+                <span>Settings</span>
+                <button type="button" id="closeSettings" class="icon-btn" aria-label="Close">✕</button>
+            </div>
+
+            <div class="settings-tabs" role="tablist">
+                <button type="button" class="settings-tab active" data-tab="paint" role="tab">
+                    <span class="tab-icon">🎨</span> Paint
+                </button>
+                <button type="button" class="settings-tab" data-tab="profile" role="tab">
+                    <span class="tab-icon">👤</span> Profile
+                </button>
+            </div>
+
+            <div class="settings-body">
+                <!-- Paint tab -->
+                <div class="settings-pane active" id="pane-paint" role="tabpanel">
+                    <div class="settings-section">
+                        <label class="settings-label">Background preset</label>
+                        <div class="paint-grid" id="paintPresets">
+                            <button type="button" class="paint-swatch" data-preset="midnight" title="Midnight" style="background: linear-gradient(145deg,#0a0a0c,#1a1a24)"></button>
+                            <button type="button" class="paint-swatch" data-preset="ocean" title="Ocean" style="background: linear-gradient(145deg,#061018,#0b2a3d)"></button>
+                            <button type="button" class="paint-swatch" data-preset="violet" title="Violet" style="background: linear-gradient(145deg,#0d0a14,#2a1848)"></button>
+                            <button type="button" class="paint-swatch" data-preset="ember" title="Ember" style="background: linear-gradient(145deg,#120a08,#3d1810)"></button>
+                            <button type="button" class="paint-swatch" data-preset="forest" title="Forest" style="background: linear-gradient(145deg,#08120c,#12301c)"></button>
+                            <button type="button" class="paint-swatch" data-preset="rose" title="Rose" style="background: linear-gradient(145deg,#120810,#3a1528)"></button>
+                            <button type="button" class="paint-swatch" data-preset="slate" title="Slate" style="background: linear-gradient(145deg,#0c1016,#1e2a3a)"></button>
+                            <button type="button" class="paint-swatch" data-preset="carbon" title="Carbon" style="background: linear-gradient(145deg,#111,#2a2a2a)"></button>
+                        </div>
+                    </div>
+
+                    <div class="settings-section settings-row">
+                        <div class="settings-field">
+                            <label class="settings-label" for="customBg">Custom solid color</label>
+                            <div class="color-row">
+                                <input type="color" id="customBg" value="#0a0a0c" />
+                                <input type="text" id="customBgHex" class="settings-input mono" value="#0a0a0c" maxlength="7" />
+                            </div>
+                        </div>
+                        <div class="settings-field">
+                            <label class="settings-label" for="accentColor">Accent glow</label>
+                            <div class="color-row">
+                                <input type="color" id="accentColor" value="#8b9cff" />
+                                <input type="text" id="accentHex" class="settings-input mono" value="#8b9cff" maxlength="7" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <label class="settings-label" for="bgImageUrl">Background image URL (optional)</label>
+                        <input type="url" id="bgImageUrl" class="settings-input" placeholder="https://… or leave empty" />
+                        <div class="settings-hint">Image sits behind the glass panels. Leave empty for color/gradient only.</div>
+                    </div>
+
+                    <div class="settings-section settings-row toggles">
+                        <label class="toggle-row">
+                            <span>Animated canvas</span>
+                            <input type="checkbox" id="showCanvas" checked />
+                            <span class="toggle-ui"></span>
+                        </label>
+                        <label class="toggle-row">
+                            <span>Ambient orbs</span>
+                            <input type="checkbox" id="showOrbs" checked />
+                            <span class="toggle-ui"></span>
+                        </label>
+                        <label class="toggle-row">
+                            <span>Decorations</span>
+                            <input type="checkbox" id="showDecor" checked />
+                            <span class="toggle-ui"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-section">
+                        <label class="settings-label" for="canvasOpacity">Canvas opacity <span id="canvasOpacityVal">85%</span></label>
+                        <input type="range" id="canvasOpacity" min="10" max="100" value="85" />
+                    </div>
+
+                    <div class="settings-section">
+                        <label class="settings-label" for="overlayDim">Overlay dim <span id="overlayDimVal">45%</span></label>
+                        <input type="range" id="overlayDim" min="0" max="80" value="45" />
+                    </div>
+                </div>
+
+                <!-- Profile tab -->
+                <div class="settings-pane" id="pane-profile" role="tabpanel">
+                    <div class="settings-section">
+                        <label class="settings-label" for="userName">Display name</label>
+                        <input type="text" id="userName" class="settings-input" placeholder="Your name" maxlength="40" />
+                    </div>
+                    <div class="settings-section">
+                        <label class="settings-label" for="userTagline">Tagline / bio</label>
+                        <input type="text" id="userTagline" class="settings-input" placeholder="Something short about you" maxlength="80" />
+                    </div>
+                    <div class="settings-section">
+                        <label class="settings-label" for="userCity">City (for weather label)</label>
+                        <input type="text" id="userCity" class="settings-input" placeholder="e.g. Tehran" maxlength="40" />
+                    </div>
+                    <div class="settings-section">
+                        <label class="settings-label">Greeting style</label>
+                        <div class="chip-row" id="greetingStyle">
+                            <button type="button" class="chip active" data-style="auto">Auto (time-based)</button>
+                            <button type="button" class="chip" data-style="hello">Hello</button>
+                            <button type="button" class="chip" data-style="welcome">Welcome</button>
+                            <button type="button" class="chip" data-style="salam">سلام</button>
+                        </div>
+                    </div>
+                    <div class="settings-section">
+                        <label class="settings-label" for="searchEngine">Search engine</label>
+                        <select id="searchEngine" class="settings-input">
+                            <option value="google">Google</option>
+                            <option value="duckduckgo">DuckDuckGo</option>
+                            <option value="bing">Bing</option>
+                            <option value="youtube">YouTube</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-footer">
+                <button type="button" class="btn-ghost" id="resetSettings">Reset</button>
+                <button type="button" class="btn-primary" id="saveSettings">Save changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./assets/js/line.js"></script>
+    <script src="./assets/js/app.js"></script>
+</body>
+
+</html>

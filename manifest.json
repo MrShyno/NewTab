@@ -1,0 +1,21 @@
+{
+    "manifest_version": 3,
+    "name": "My Local New Tab",
+    "version": "1.3",
+    "description": "Personal glassmorphism new tab with tools and settings",
+    "chrome_url_overrides": {
+        "newtab": "t3.html"
+    },
+    "permissions": [
+        "storage"
+    ],
+    "host_permissions": [
+        "https://api.open-meteo.com/*",
+        "https://api.mymemory.translated.net/*",
+        "https://open.spotify.com/*",
+        "http://*/*",
+        "https://*/*",
+        "ws://*/*",
+        "wss://*/*"
+    ]
+}
