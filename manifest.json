@@ -1,10 +1,22 @@
 {
     "manifest_version": 3,
-    "name": "My Local New Tab",
-    "version": "1.3",
+    "name": "Personal · New Tab",
+    "version": "1.4",
     "description": "Personal glassmorphism new tab with tools and settings",
     "chrome_url_overrides": {
         "newtab": "t3.html"
+    },
+    "icons": {
+        "16": "assets/image/icon16.png",
+        "48": "assets/image/icon48.png",
+        "128": "assets/image/icon128.png"
+    },
+    "action": {
+        "default_title": "Personal · New Tab",
+        "default_icon": {
+            "16": "assets/image/icon16.png",
+            "48": "assets/image/icon48.png"
+        }
     },
     "permissions": [
         "storage"
