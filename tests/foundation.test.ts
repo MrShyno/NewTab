@@ -11,6 +11,12 @@ import {
   resolveSourceLang,
 } from "../lib/tools/translate";
 import { parseNobitexBtcToman, parseTgjuCurrent } from "../lib/market/tgju";
+import { getJalaliEvents } from "../lib/calendar/events";
+import {
+  isJalaliLeapYear,
+  jalaliMonthLength,
+  toJalali,
+} from "../lib/calendar/jalali";
 
 describe("shortcut URL sanitization", () => {
   it("accepts http(s) URLs and prefixes bare hosts", () => {
@@ -136,5 +142,42 @@ describe("market parser", () => {
     expect(quote?.id).toBe("btc");
     expect(quote?.unit).toBe("toman");
     expect(quote?.price).toBe(4894600000);
+  });
+});
+
+describe("box theme settings", () => {
+  it("migrates boxColor and clamps boxOpacity to 0..60", () => {
+    const migrated = migrateSettings({ boxColor: "#112233", boxOpacity: 95 });
+    expect(migrated.boxColor).toBe("#112233");
+    expect(migrated.boxOpacity).toBe(60);
+
+    const low = migrateSettings({ boxOpacity: -10 });
+    expect(low.boxOpacity).toBe(0);
+    expect(low.boxColor).toBe(DEFAULT_SETTINGS.boxColor);
+  });
+});
+
+describe("persian calendar", () => {
+  it("converts Gregorian dates to Jalali accurately", () => {
+    expect(toJalali(2025, 3, 21)).toEqual({ jy: 1404, jm: 1, jd: 1 });
+    expect(toJalali(2026, 12, 26)).toEqual({ jy: 1405, jm: 10, jd: 5 });
+  });
+
+  it("handles Jalali leap years and month lengths", () => {
+    expect(isJalaliLeapYear(1403)).toBe(true);
+    expect(jalaliMonthLength(1403, 12)).toBe(30);
+    expect(isJalaliLeapYear(1404)).toBe(false);
+    expect(jalaliMonthLength(1404, 12)).toBe(29);
+    expect(jalaliMonthLength(1405, 1)).toBe(31);
+    expect(jalaliMonthLength(1405, 7)).toBe(30);
+  });
+
+  it("returns built-in Shamsi occasions for known dates", () => {
+    const nowruz = getJalaliEvents(1, 1);
+    expect(nowruz.length).toBeGreaterThan(0);
+    expect(nowruz[0]?.holiday).toBe(true);
+
+    const yalda = getJalaliEvents(9, 30);
+    expect(yalda.some((e) => e.title.includes("یلدا"))).toBe(true);
   });
 });

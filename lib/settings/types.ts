@@ -18,6 +18,8 @@ export type Settings = {
   customBg: string;
   useCustomBg: boolean;
   accent: string;
+  boxColor: string;
+  boxOpacity: number;
   bgImage: string;
   showCanvas: boolean;
   showOrbs: boolean;

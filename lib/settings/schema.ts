@@ -55,6 +55,8 @@ export function migrateSettings(raw: unknown): Settings {
     customBg: asString(input.customBg, DEFAULT_SETTINGS.customBg),
     useCustomBg: asBoolean(input.useCustomBg, DEFAULT_SETTINGS.useCustomBg),
     accent: asString(input.accent, DEFAULT_SETTINGS.accent),
+    boxColor: asString(input.boxColor, DEFAULT_SETTINGS.boxColor),
+    boxOpacity: asNumber(input.boxOpacity, DEFAULT_SETTINGS.boxOpacity, 0, 60),
     bgImage: asString(input.bgImage, DEFAULT_SETTINGS.bgImage),
     showCanvas: asBoolean(input.showCanvas, DEFAULT_SETTINGS.showCanvas),
     showOrbs: asBoolean(input.showOrbs, DEFAULT_SETTINGS.showOrbs),

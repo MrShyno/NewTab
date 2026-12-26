@@ -92,6 +92,44 @@ export function PaintPane({ draft, onChange }: Props) {
         </div>
       </div>
 
+      <div className="settings-section settings-row">
+        <div className="settings-field">
+          <label className="settings-label" htmlFor="boxColor">
+            Box color
+          </label>
+          <div className="color-row">
+            <input
+              type="color"
+              id="boxColor"
+              value={draft.boxColor}
+              onChange={(e) => onChange({ boxColor: e.target.value })}
+            />
+            <Input
+              mono
+              value={draft.boxColor}
+              maxLength={7}
+              onChange={(e) => {
+                const hex = normalizeHex(e.target.value);
+                onChange({ boxColor: hex || e.target.value });
+              }}
+            />
+          </div>
+        </div>
+        <div className="settings-field">
+          <label className="settings-label" htmlFor="boxOpacity">
+            Box opacity {draft.boxOpacity}%
+          </label>
+          <input
+            type="range"
+            id="boxOpacity"
+            min={0}
+            max={60}
+            value={draft.boxOpacity}
+            onChange={(e) => onChange({ boxOpacity: Number(e.target.value) })}
+          />
+        </div>
+      </div>
+
       <Field
         label="Background image URL (optional)"
         htmlFor="bgImageUrl"

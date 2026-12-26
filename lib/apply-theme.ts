@@ -9,10 +9,20 @@ export function applyTheme(settings: Settings) {
   const bg = settings.useCustomBg ? settings.customBg : preset.bg;
   const accent = settings.accent || preset.accent;
   const { r, g, b } = hexToRgb(accent);
+  const boxRgb = hexToRgb(settings.boxColor || "#ffffff");
+  const boxAlpha = Math.min(0.6, Math.max(0, settings.boxOpacity / 100));
 
   root.style.setProperty("--bg", bg);
   root.style.setProperty("--accent-rgb", `${r}, ${g}, ${b}`);
   root.style.setProperty("--accent", accent);
+  root.style.setProperty(
+    "--glass",
+    `rgba(${boxRgb.r}, ${boxRgb.g}, ${boxRgb.b}, ${boxAlpha})`,
+  );
+  root.style.setProperty(
+    "--glass-strong",
+    `rgba(${boxRgb.r}, ${boxRgb.g}, ${boxRgb.b}, ${Math.min(1, boxAlpha + 0.04)})`,
+  );
   root.style.setProperty("--overlay-dim", `${settings.overlayDim / 100}`);
   root.style.setProperty("--canvas-opacity", String(settings.canvasOpacity / 100));
 

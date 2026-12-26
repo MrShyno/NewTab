@@ -56,6 +56,8 @@ export const DEFAULT_SETTINGS: Settings = {
   customBg: "#0a0a0c",
   useCustomBg: false,
   accent: "#8b9cff",
+  boxColor: "#ffffff",
+  boxOpacity: 5,
   bgImage: "",
   showCanvas: true,
   showOrbs: true,

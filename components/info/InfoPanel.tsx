@@ -1,4 +1,5 @@
 import { WeatherIcon } from "@/components/WeatherIcon";
+import { PersianCalendar } from "@/components/info/PersianCalendar";
 import { TOOLS, type ToolId } from "@/components/tools/registry";
 import { Panel } from "@/components/ui/Panel";
 import type { WeatherSnapshot } from "@/lib/weather/client";
@@ -48,6 +49,7 @@ export function InfoPanel({ now, weather, weatherStatus, onOpenTool }: Props) {
           <div className="weather-desc">{weatherStatus}</div>
         </div>
       </div>
+      <PersianCalendar now={now} />
       <div className="section-label">Tools</div>
       <div className="widget-grid">
         {TOOLS.map((item) => (
