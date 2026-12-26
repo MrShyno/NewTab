@@ -37,7 +37,7 @@ The product has two runtimes from one Next.js App Router + TypeScript codebase:
 
 - Storage goes through `lib/storage/index.ts`: `localStorage` on web, `chrome.storage.sync` in the extension. Keys live in `lib/storage/keys.ts`.
 - Web calls that need CORS go through `app/api/*`. The extension fetches declared hosts directly.
-- `scripts/build-extension.mjs` temporarily moves `app/api` aside, runs `next build` with `BUILD_TARGET=extension`, then copies `out/` plus `extension/manifest.json` into `dist-extension/`.
+- `scripts/build-extension.mjs` temporarily moves `app/api` aside, runs `next build` with `BUILD_TARGET=extension`, then copies `out/` plus `extension/manifest.json` into `dist-extension/`. Chrome rejects names that start with `_`, so the script rewrites `/_next/` to `/next/` and strips leading underscores from reserved export paths.
 
 ```mermaid
 flowchart TD
@@ -78,6 +78,7 @@ tests/               Vitest coverage in tests/foundation.test.ts
 ## Working rules
 
 - Keep extension permissions least-privilege. Add a host to both `host_permissions` and CSP `connect-src` in `extension/manifest.json`.
+- Manifest V3 forbids `'unsafe-inline'` in `script-src`. The extension build extracts Next.js inline scripts into `dist-extension/inline/`.
 - Do not restore SignalR or add all-urls access.
 - Keep tools modular: UI in `components/tools/`, helpers in `lib/tools/`, registration in the registry.
 - Persist user state with keys from `lib/storage/keys.ts`. Do not invent ad-hoc storage names.
