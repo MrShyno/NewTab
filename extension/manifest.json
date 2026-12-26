@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Personal · New Tab",
+  "version": "2.1.0",
+  "description": "Personal glassmorphism new tab with tools and settings",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Personal · New Tab",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "permissions": ["storage", "geolocation"],
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*",
+    "https://api.mymemory.translated.net/*",
+    "https://open.spotify.com/*",
+    "https://call1.tgju.org/*",
+    "https://call2.tgju.org/*",
+    "https://call3.tgju.org/*",
+    "https://call4.tgju.org/*",
+    "https://apiv2.nobitex.ir/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'unsafe-inline'; object-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.mymemory.translated.net https://open.spotify.com https://call1.tgju.org https://call2.tgju.org https://call3.tgju.org https://call4.tgju.org https://apiv2.nobitex.ir; frame-src https://open.spotify.com;"
+  }
+}
